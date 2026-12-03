@@ -1,0 +1,34 @@
+# Multi-stage Dockerfile at viewer/Dockerfile (SPA + FastAPI BFF).
+#
+# Prefer ./openshift/viewer/apply.sh (stages a slim --from-dir context).
+# Manual:
+#   oc start-build xray-viewer -n object-detection-xray --from-dir=<staged-root> --follow
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: xray-viewer
+  namespace: object-detection-xray
+  labels:
+    app.kubernetes.io/name: xray-viewer
+    app.kubernetes.io/part-of: xray-lifecycle-demo
+  annotations:
+    description: Build presenter SPA + FastAPI BFF image from viewer/Dockerfile
+spec:
+  successfulBuildsHistoryLimit: 3
+  failedBuildsHistoryLimit: 3
+  output:
+    to:
+      kind: ImageStreamTag
+      name: xray-viewer:latest
+  source:
+    type: Binary
+    contextDir: ""
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: viewer/Dockerfile
+      env:
+        - name: PIP_DISABLE_PIP_VERSION_CHECK
+          value: "1"
+  triggers: []
+  runPolicy: Serial

@@ -1,0 +1,177 @@
+{
+  "definitions": {
+    "TP": "\u22651 detection matches GT (IoU\u22650.5) \u2192 Accept",
+    "FP": "detections present but none match GT \u2192 Reject",
+    "FN": "GT objects present, model detects nothing \u2192 Submit (draw box)",
+    "TN": "synthetic empty crop, model detects nothing \u2192 Accept"
+  },
+  "note": "Valid/train/test have no natural empty-label images; TNs are empty crops with no model fire.",
+  "counts": {
+    "TP": 8,
+    "FP": 8,
+    "TN": 8,
+    "FN": 8
+  },
+  "samples": [
+    {
+      "id": "038414_jpg.rf.779818fe2e9b1468f37cfed74bf18eb8.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "036818_jpg.rf.04880003c979909d4aec6897a5b24ebc.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "029978_jpg.rf.4941b37cc7a5cd743cf5b7866ef49f8f.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "028070_jpg.rf.aed6c23edcb7456e62d244b6b4b526c6.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "039355_jpg.rf.2528fe7b5991585400b1535da75219ef.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "033345_jpg.rf.bbb374477ce80417daef42c47a2fcdde.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "016065_jpg.rf.81db8509bc5051e603736a5e916c49e4.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "034626_jpg.rf.0221baf652bd8dbdd4b20d649eb647cb.jpg",
+      "label": "TP",
+      "button": "Accept"
+    },
+    {
+      "id": "022513_jpg.rf.6d0802e4961d8f2193f2506dc65d2bf1.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "025870_jpg.rf.a90c3f23356b2d68e64e6cb9273b2247.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "036834_jpg.rf.c72964daed99bad9f553df8fe22f7ef6.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "025979_jpg.rf.caceb229cd5a18451f93bccf4be240e2.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "030111_jpg.rf.d9e521ea3429d94c138630793c053257.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "026839_jpg.rf.fd1d1503d157a2329111ff9d94de6126.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "010022_jpg.rf.83d05da0376b1ae842c953a45ebdb62a.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "028473_jpg.rf.3c3a1e3645019665679094c9020b2299.jpg",
+      "label": "FP",
+      "button": "Reject"
+    },
+    {
+      "id": "010586_jpg.rf.b0158a41def341090ffee37d7a0c00f0.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "037245_jpg.rf.399bf2aefa344536630ea9f0a6a5f6be.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "031443_jpg.rf.7701755ee71fe8fe00c263ab511b6d5c.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "009526_jpg.rf.066dc4554cf1a2f436141786a9a6d229.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "018690_jpg.rf.741e2190131c3ac8b91a94eab2994a43.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "010721_jpg.rf.54ddc4fba1e7a56d7a4ce450ae799e7e.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "032186_jpg.rf.6d1f6781ee6f9376d53c4ab67cbefec3.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "029563_jpg.rf.25083cf9a4567ff31bf50336a0ef2dae.jpg",
+      "label": "FN",
+      "button": "Submit"
+    },
+    {
+      "id": "tn_synth_00.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_01.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_02.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_03.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_04.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_05.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_06.jpg",
+      "label": "TN",
+      "button": "Accept"
+    },
+    {
+      "id": "tn_synth_07.jpg",
+      "label": "TN",
+      "button": "Accept"
+    }
+  ]
+}

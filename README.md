@@ -107,6 +107,14 @@ Aim for ~20–30 minutes with short training (`DEMO_EPOCHS=3`). Each code cell h
 5. **Infer + promote/rollback** — [`notebooks/05_infer_served.ipynb`](notebooks/05_infer_served.ipynb)  
    Smoke the predictor URL, hit `latest-` / `prev-` tag routes, then promote to 100% or roll back — all in cells.
 
+**Presenter GUI (optional)** — OpenShift-hosted SPA + FastAPI BFF that calls the same predictor as notebook 05, draws detection boxes, and advances on green/red (votes are stubs in v1):
+
+```bash
+./openshift/viewer/apply.sh
+# prints https://xray-viewer-object-detection-xray.…
+curl -sS -X POST "https://$(oc get route xray-viewer -n object-detection-xray -o jsonpath='{.spec.host}')/api/advance" | head
+```
+
 If you skipped notebook 00, run `./openshift/ensure-baseline-isvc.sh` after notebook 03 before canary.
 
 Warm-start option: skip live training and export from checked-in `runs-openshift/exp1/weights/best.pt` — useful if GPU time is limited.
@@ -117,7 +125,8 @@ Warm-start option: skip live training and export from checked-in `runs-openshift
 |------|---------|
 | `notebooks/00_…05_…` | Seed + full lifecycle (presenter path) |
 | `src/` | MLflow helpers, Model Registry client, S3/OVMS paths, KServe patch + `canary_deploy` |
-| `openshift/` | ISVC manifests, workbench build, RBAC, `discover-demo-env.sh`, reset/teardown |
+| `openshift/` | ISVC manifests, workbench build, viewer Route, RBAC, `discover-demo-env.sh`, reset/teardown |
+| `viewer/` | Presenter SPA + FastAPI BFF (infer → boxes; OpenShift Route) |
 | `pipelines/` | Optional CLI / KFP compile of the same canary flow |
 | `docs/env.md` | Environment variables |
 | `deploy.sh` | Bootstrap project, Connection, workbench, discovery |

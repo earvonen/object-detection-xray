@@ -1,0 +1,11 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: xray-viewer
+  namespace: object-detection-xray
+  labels:
+    app.kubernetes.io/name: xray-viewer
+    app.kubernetes.io/part-of: xray-lifecycle-demo
+spec:
+  lookupPolicy:
+    local: false

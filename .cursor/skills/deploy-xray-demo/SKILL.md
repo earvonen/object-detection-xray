@@ -54,7 +54,8 @@ oc get nodes -o jsonpath='{range .items[*]}{.metadata.name} gpu={.status.allocat
 - [ ] Workbench 2/2 Running; mlflow-instance=mlflow annotation
 - [ ] notebooks/00_seed_baseline.ipynb  # before audience
 - [ ] ./openshift/discover-demo-env.sh --restart   # fills INFERENCE_* when ISVC Ready
-- [ ] Live demo: notebooks 01→05
+- [ ] Optional: ./openshift/viewer/apply.sh        # presenter SPA+BFF Route
+- [ ] Live demo: notebooks 01→05 (+ viewer if deployed)
 ```
 
 ## Agent: discover env into the workbench

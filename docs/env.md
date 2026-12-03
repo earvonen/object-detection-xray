@@ -57,8 +57,10 @@ Optional:
 Versioned object key pattern used by the demo:
 
 ```text
-s3://$AWS_S3_BUCKET/$S3_KEY_PREFIX/<mlflow_run_id>/model.onnx
+s3://$AWS_S3_BUCKET/$S3_KEY_PREFIX/<mlflow_run_id>/1/model.onnx
 ```
+
+(OVMS layout: version directory `1/` containing `model.onnx`. Baseline uses `$BASELINE_PATH/1/model.onnx`.)
 
 ## OpenShift AI Model Registry (production boundary)
 
@@ -124,6 +126,7 @@ or canary tags change so kernels pick up `INFERENCE_ENDPOINT` / tag URLs.
 Do **not** manually export `MODEL_REGISTRY_URL` or `INFERENCE_ENDPOINT` in notebooks
 when the ConfigMap is present. MLflow URI+auth still come only from the
 `opendatahub.io/mlflow-instance=mlflow` annotation (not the ConfigMap).
+
 ## KServe / pipeline
 
 | Variable | Example | Purpose |
@@ -132,8 +135,21 @@ when the ConfigMap is present. MLflow URI+auth still come only from the
 | `INFERENCE_SERVICE_NAME` | `xray-detector` | InferenceService name |
 | `CANARY_TRAFFIC_PERCENT` | `10` | Canary traffic share for pipeline deploy |
 | `STORAGE_KEY` | `aws-connection-…` | Optional OpenShift AI Connection name for S3 |
-| `INFERENCE_ENDPOINT` | `https://xray-detector-…` | Endpoint used by the served-inference notebook |
+| `INFERENCE_ENDPOINT` | `https://xray-detector-…` | Predictor URL (notebook 05 + viewer BFF); prefer `status.components.predictor.url` |
+| `INFERENCE_ENDPOINT_LATEST` / `_PREV` | tag Route URLs | Canary checks (notebook 05) |
 | `INFERENCE_HOST_HEADER` | *(optional)* | `Host` header when calling via cluster ingress |
+| `INFERENCE_TOKEN` | *(optional)* | Bearer token if the predictor requires auth |
+
+### Presenter viewer (`viewer/`)
+
+Deployed with `./openshift/viewer/apply.sh`. In-cluster Deployment sets `INFERENCE_ENDPOINT` to the predictor Service; other knobs are optional.
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `DETECT_CONF` / `DETECT_IOU` | `0.25` / `0.45` | Client-side NMS for overlay boxes |
+| `ADVANCE_SKIP_EMPTY` | `0` | Skip no-detection frames if `1` (leave off for weak baseline) |
+| `CATALOG_SHUFFLE_SEED` | `42` | Stable shuffle of curated samples |
+| `VIEWER_IMAGES_DIR` / `VIEWER_STATIC_DIR` | image defaults | Override sample / SPA paths (local run) |
 
 ## Demo knobs (notebooks)
 

@@ -56,3 +56,15 @@ Tag routing annotation `serving.kserve.io/enable-tag-routing: "true"` exposes `l
 ## Custom workbench image
 
 See [`workbench/`](workbench/) for a BuildConfig that layers `install-dependencies.sh` onto **Jupyter | Minimal | CUDA | Python 3.12** (`minimal-gpu:3.5`).
+
+## Presenter viewer
+
+OpenShift-hosted SPA + FastAPI BFF (same predictor as notebook 05). Manifests under [`viewer/`](viewer/).
+
+```bash
+# After InferenceService xray-detector is Ready:
+./openshift/discover-demo-env.sh --restart
+./openshift/viewer/apply.sh
+```
+
+See [`../viewer/README.md`](../viewer/README.md) for UX (Accept / Reject / Submit), API, and local run. Teardown of namespace `object-detection-xray` removes the viewer with the rest of the demo.

@@ -10,6 +10,7 @@ OpenShift AI demo of an end-to-end **model lifecycle** for X-ray baggage / prohi
 | **OpenShift AI Model Registry** | Production boundary — curated versions; `stage=prod` is the production designation |
 | **KServe (Serverless)** | Serve ONNX; canary traffic split (`latest-` / `prev-` tag routes) |
 | **Notebooks 00–05** | Presenter path — train through canary, infer, and promote/rollback **from cells** |
+| **Viewer** *(optional)* | OpenShift Route SPA + BFF — same predictor as notebook 05; Accept / Reject / Submit |
 | **Data Science Pipelines** *(optional)* | Same canary/promote logic compiled for automation (webhook / DSP), not required live |
 
 MLflow Model Registry aliases (e.g. `@prod`) are **not** used. Production moves by changing `stage=prod` on an OpenShift AI Model Registry version.
@@ -107,13 +108,14 @@ Aim for ~20–30 minutes with short training (`DEMO_EPOCHS=3`). Each code cell h
 5. **Infer + promote/rollback** — [`notebooks/05_infer_served.ipynb`](notebooks/05_infer_served.ipynb)  
    Smoke the predictor URL, hit `latest-` / `prev-` tag routes, then promote to 100% or roll back — all in cells.
 
-**Presenter GUI (optional)** — OpenShift-hosted SPA + FastAPI BFF that calls the same predictor as notebook 05, draws detection boxes, and advances on green/red (votes are stubs in v1):
+**Presenter GUI (optional)** — after the ISVC is Ready (notebook 00), deploy the viewer. It calls the same predictor as notebook 05 (BFF → KServe, never browser-direct). **Accept** / **Reject** advance with a vote stub; **Submit** requires a user-drawn box first (FN path). Votes/boxes are not persisted yet. Details: [`viewer/README.md`](viewer/README.md).
 
 ```bash
-./openshift/viewer/apply.sh
-# prints https://xray-viewer-object-detection-xray.…
-curl -sS -X POST "https://$(oc get route xray-viewer -n object-detection-xray -o jsonpath='{.spec.host}')/api/advance" | head
+./openshift/discover-demo-env.sh --restart   # after ISVC Ready
+./openshift/viewer/apply.sh                 # prints https://xray-viewer-object-detection-xray.…
 ```
+
+Weak baseline (00) → few/no boxes; after canary promote (04/05) a stronger model makes Accept/Reject/Submit usable on the curated TP/FP/TN/FN set.
 
 If you skipped notebook 00, run `./openshift/ensure-baseline-isvc.sh` after notebook 03 before canary.
 
@@ -124,9 +126,9 @@ Warm-start option: skip live training and export from checked-in `runs-openshift
 | Path | Purpose |
 |------|---------|
 | `notebooks/00_…05_…` | Seed + full lifecycle (presenter path) |
-| `src/` | MLflow helpers, Model Registry client, S3/OVMS paths, KServe patch + `canary_deploy` |
-| `openshift/` | ISVC manifests, workbench build, viewer Route, RBAC, `discover-demo-env.sh`, reset/teardown |
-| `viewer/` | Presenter SPA + FastAPI BFF (infer → boxes; OpenShift Route) |
+| `src/` | MLflow helpers, Model Registry client, S3/OVMS paths, KServe patch + `canary_deploy`, viewer infer/decode |
+| `openshift/` | ISVC manifests, workbench build, [`viewer/`](openshift/viewer/) Route/BuildConfig, RBAC, discover/reset |
+| `viewer/` | Presenter SPA + FastAPI BFF + curated samples ([`viewer/README.md`](viewer/README.md)) |
 | `pipelines/` | Optional CLI / KFP compile of the same canary flow |
 | `docs/env.md` | Environment variables |
 | `deploy.sh` | Bootstrap project, Connection, workbench, discovery |
@@ -142,7 +144,7 @@ MLflow remains the familiar DS experiment system. The OpenShift AI Model Registr
 - Canary needs Knative Serverless + a path change vs the live ISVC
 - Smoke tests: use the **predictor** URL (`status.components.predictor.url` / `INFERENCE_ENDPOINT`), not `status.url` (often 503)
 - Tag routing (`serving.kserve.io/enable-tag-routing=true`) exposes `latest-` / `prev-` hosts for explicit canary checks
-- YOLO ONNX may need client-side letterbox/NMS for pretty boxes; notebook 05 proves the serving path
+- YOLO ONNX needs client-side NMS for boxes; notebook 05 and the viewer BFF (`src/yolo_decode.py`) share that path
 
 ## Automation path
 

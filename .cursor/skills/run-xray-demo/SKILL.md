@@ -30,7 +30,9 @@ Assumes `deploy-xray-demo` bootstrap is done. Work in project `object-detection-
 5. **05_infer_served** — smoke predictor → tag-route both revisions → **promote** or **rollback** cell  
    - Reads `INFERENCE_*` from live ISVC via `sync_inference_env()` (no shell script)
 
-Presenter path is **notebooks only** (00→05). Optional CLI remains at `pipelines/run-promote-deploy-canary.sh` for automation / DSP.
+**Optional presenter GUI** (same predictor): after ISVC Ready, `./openshift/viewer/apply.sh`. Accept / Reject / Submit — see `viewer/README.md`. Weak baseline → few boxes; after promote, curated TP/FP/TN/FN samples make all three buttons useful.
+
+Presenter notebooks path is **00→05**. Optional CLI remains at `pipelines/run-promote-deploy-canary.sh` for automation / DSP.
 
 ## Env
 
